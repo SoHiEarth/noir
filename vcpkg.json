@@ -1,0 +1,20 @@
+{
+  "dependencies": [
+    "box2d",
+    "entt",
+    "glad",
+    "glfw3",
+    "glm",
+    {
+      "name": "imgui",
+      "features": [
+        "glfw-binding",
+        "opengl3-binding"
+      ]
+    },
+    "opengl",
+    "pugixml",
+    "stb",
+    "openal-soft"
+  ]
+}
