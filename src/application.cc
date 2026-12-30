@@ -3,19 +3,13 @@
 
 // Include block to load glfw3 after glad
 
+#include "ion/assets.h"
 #include "noir/assets.h"
 #include "noir/log.h"
 #include <AL/al.h>
-#include <GLFW/glfw3.h>
-#include <box2d/box2d.h>
-#include <entt/entt.hpp>
-#include <glm/glm.hpp>
-#include <glm/gtc/matrix_transform.hpp>
 #include <imgui.h>
 #include <imgui_impl_glfw.h>
 #include <imgui_impl_opengl3.h>
-#include <stb_image.h>
-#include <string>
 
 namespace {
 ImFont *font;

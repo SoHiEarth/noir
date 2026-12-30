@@ -2,6 +2,7 @@
   "dependencies": [
     "box2d",
     "entt",
+    "fmt",
     "glad",
     "glfw3",
     "glm",
@@ -18,6 +19,6 @@
     "opengl",
     "pugixml",
     "stb",
-    "fmt"
+    "tinyfiledialogs"
   ]
 }
