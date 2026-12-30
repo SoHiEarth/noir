@@ -1,3 +1,4 @@
 #!/bin/bash
 
-cmake --build build --target all --parallel $(nproc)
+cmake --build build --target all
+cp -r assets build/

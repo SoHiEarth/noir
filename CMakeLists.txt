@@ -4,6 +4,7 @@ find_package(OpenAL CONFIG REQUIRED)
 find_package(box2d CONFIG REQUIRED)
 find_package(EnTT CONFIG REQUIRED)
 find_package(Freetype REQUIRED)
+find_package(fmt CONFIG REQUIRED)
 find_package(glad CONFIG REQUIRED)
 find_package(glfw3 CONFIG REQUIRED)
 find_package(glm CONFIG REQUIRED)
@@ -22,6 +23,7 @@ target_link_libraries(noir PRIVATE
   box2d::box2d
   EnTT::EnTT
   Freetype::Freetype
+  fmt::fmt
   glad::glad
   glfw
   glm::glm

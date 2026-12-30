@@ -8,13 +8,16 @@
     {
       "name": "imgui",
       "features": [
+        "docking-experimental",
+        "freetype",
         "glfw-binding",
         "opengl3-binding"
       ]
     },
+    "openal-soft",
     "opengl",
     "pugixml",
     "stb",
-    "openal-soft"
+    "fmt"
   ]
 }
