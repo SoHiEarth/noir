@@ -1,99 +1,88 @@
 #include "noir/application.h"
+
 #include <glad/glad.h>
 
 // Include block to load glfw3 after glad
 
-#include "ion/assets.h"
-#include "noir/assets.h"
-#include "noir/log.h"
 #include <AL/al.h>
 #include <imgui.h>
 #include <imgui_impl_glfw.h>
 #include <imgui_impl_opengl3.h>
 
+#include "ion/base_pipeline.h"
+#include "ion/defaults.h"
+#include "ion/log.h"
+#include "ion/physics.h"
+#include "ion/render.h"
+#include "ion/script.h"
+#include "ion/systems.h"
+#include "ion/world.h"
+
 namespace {
-ImFont *font;
-bool imgui_initialized = false;
-} // namespace
+std::shared_ptr<World> world = nullptr;
+}  // namespace
 
 void noir::Application::Init() {
-  noir::Log(noir::INFO, std::format("Noir v{}", BUILD_VERSION));
-  if (!glfwInit()) {
-    throw std::runtime_error("Failed to initialize GLFW");
-  }
-
-  glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
-  glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
-  glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
-
-#ifdef __APPLE__
-  glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
-#endif
-
-  GLFWmonitor *monitor = glfwGetPrimaryMonitor();
-  this->window = glfwCreateWindow(
-      640, 480, ("Noir" + std::string(BUILD_VERSION)).c_str(), monitor, NULL);
-  if (!window) {
-    glfwTerminate();
-    throw std::runtime_error("Failed to create GLFW window");
-  }
-
-  glfwMakeContextCurrent(window);
-  if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
-    throw std::runtime_error("Failed to initialize GLAD");
-  }
-  glEnable(GL_DEPTH_TEST);
-  glDisable(GL_BLEND);
-  glfwSetFramebufferSizeCallback(window,
-                                 [](GLFWwindow *window, int width, int height) {
-                                   glViewport(0, 0, width, height);
-                                 });
-  noir::Log(noir::INFO, "Initialized OpenGL");
-
-  noir::AssetPack core_assets =
-      noir::LoadAssets(std::filesystem::path("assets/core.xml"));
+  ion::log::Info(std::format("Noir v{}, on ion-base v{}, build {}",
+                             BUILD_VERSION, ION_BUILD_VERSION,
+                             ION_BUILD_TIMESTAMP));
+  ion::render::Init();
+  ion::script::Init();
+  ion::physics::Init();
+  ion::systems::RegisterSystem(
+      {.name="Script System", .phase=ion::systems::UpdatePhase::kUpdate,
+       .condition=ion::systems::UpdateCondition::kWhenPlaying, .function=ion::script::Update,});
+  ion::systems::RegisterSystem(
+      {.name="Physics System", .phase=ion::systems::UpdatePhase::kUpdate,
+       .condition=ion::systems::UpdateCondition::kWhenPlaying, .function=ion::physics::Update,});
 
   IMGUI_CHECKVERSION();
   ImGui::SetCurrentContext(ImGui::CreateContext());
-  auto &io = ImGui::GetIO();
-  font = io.Fonts->AddFontFromFileTTF(core_assets.GetPath("core_font").c_str(),
-                                      16.0f);
+  auto& io = ImGui::GetIO();
   io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
   io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
   io.ConfigFlags |= ImGuiConfigFlags_IsSRGB;
   ImGui::StyleColorsDark();
-  ImGui_ImplGlfw_InitForOpenGL(window, true);
+  ImGui_ImplGlfw_InitForOpenGL(ion::render::GetWindow(), true);
   ImGui_ImplOpenGL3_Init("#version 330");
-  imgui_initialized = true;
 }
 
 void noir::Application::Run() {
-  ImGui::PushFont(font);
-  while (!glfwWindowShouldClose(window)) {
+  auto pipeline_settings = PipelineSettings{};
+  auto pipeline = BasePipeline{};
+  auto defaults = Defaults{};
+
+  while (!glfwWindowShouldClose(ion::render::GetWindow())) {
     glfwPollEvents();
+    ion::systems::UpdateSystems(world, ion::systems::UpdatePhase::kPreUpdate);
+
     ImGui_ImplOpenGL3_NewFrame();
     ImGui_ImplGlfw_NewFrame();
     ImGui::NewFrame();
-    glClear(GL_COLOR_BUFFER_BIT);
 
     // Render OpenGL content here
     ImGui::Begin("Scene Manager");
     ImGui::Text("Noir v%s", BUILD_VERSION);
     ImGui::End();
 
+    ion::systems::UpdateSystems(world, ion::systems::UpdatePhase::kUpdate);
+    pipeline.Render(world, pipeline_settings);
+    ion::render::UnbindFramebuffer();
+    ion::render::Clear();
+
     ImGui::Render();
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
-    glfwSwapBuffers(window);
+
+    ion::render::Present();
+    ion::systems::UpdateSystems(world, ion::systems::UpdatePhase::kLateUpdate);
   }
-  ImGui::PopFont();
 }
 
 void noir::Application::Quit() {
-  if (imgui_initialized) {
-    ImGui_ImplOpenGL3_Shutdown();
-    ImGui_ImplGlfw_Shutdown();
-    ImGui::DestroyContext();
-  }
-  glfwDestroyWindow(window);
-  glfwTerminate();
+  ImGui_ImplOpenGL3_Shutdown();
+  ImGui_ImplGlfw_Shutdown();
+  ImGui::DestroyContext();
+  ion::physics::Quit();
+  ion::script::Quit();
+  ion::render::Quit();
 }

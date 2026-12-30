@@ -1,20 +1,21 @@
-#include "noir/application.h"
-#include "noir/log.h"
 #include <format>
 #include <vector>
 
-int main(int argc, char **argv) {
+#include "ion/log.h"
+#include "noir/application.h"
+
+int main(int argc, char** argv) {
   noir::Application app(std::vector<std::string>(argv, argv + argc));
   try {
-    app.Init();
-    app.Run();
-  } catch (const std::exception &e) {
-    noir::Log(noir::ERROR, std::format("Exception: {}", e.what()));
+    noir::Application::Init();
+    noir::Application::Run();
+  } catch (const std::exception& e) {
+    ion::log::Info(std::format("Exception: {}", e.what()));
   }
   try {
-    app.Quit();
-  } catch (const std::exception &e) {
-    noir::Log(noir::ERROR, std::format("Exception: {}", e.what()));
+    noir::Application::Quit();
+  } catch (const std::exception& e) {
+    ion::log::Info(std::format("Exception: {}", e.what()));
   }
   return 0;
 }

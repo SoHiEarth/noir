@@ -4,21 +4,20 @@
 #include <glad/glad.h>
 // block
 #include <GLFW/glfw3.h>
+
 #include <vector>
 
 namespace noir {
 class Application {
-  GLFWwindow *window;
-  const std::vector<std::string> args;
+  const std::vector<std::string> args_;
 
-public:
-  void Init();
-  void Run();
-  void Quit();
-  Application(const std::vector<std::string> &args)
-      : args(args), window(nullptr) {};
+ public:
+  static void Init();
+  static void Run();
+  static void Quit();
+  explicit Application(const std::vector<std::string>& args) : args_(args) {};
 };
 
-} // namespace noir
+}  // namespace noir
 
-#endif // NOIR_APPLICATION_H
+#endif  // NOIR_APPLICATION_H
