@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.10)
 string(TIMESTAMP BUILD_TIMESTAMP "%Y%m%d-%H%M%S")
 project(noir VERSION 1.0.0 LANGUAGES C CXX)
 
-add_subdirectory(external/ion)
+add_subdirectory(ion)
 add_executable(noir)
 
 target_compile_features(noir PRIVATE cxx_std_20)
