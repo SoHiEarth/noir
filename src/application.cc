@@ -8,15 +8,7 @@
 #include <imgui.h>
 #include <imgui_impl_glfw.h>
 #include <imgui_impl_opengl3.h>
-
-#include "ion/base_pipeline.h"
-#include "ion/defaults.h"
-#include "ion/log.h"
-#include "ion/physics.h"
-#include "ion/render.h"
-#include "ion/script.h"
-#include "ion/systems.h"
-#include "ion/world.h"
+#include <ion/api.h>
 
 namespace {
 std::shared_ptr<World> world = nullptr;
@@ -29,12 +21,18 @@ void noir::Application::Init() {
   ion::render::Init();
   ion::script::Init();
   ion::physics::Init();
-  ion::systems::RegisterSystem(
-      {.name="Script System", .phase=ion::systems::UpdatePhase::kUpdate,
-       .condition=ion::systems::UpdateCondition::kWhenPlaying, .function=ion::script::Update,});
-  ion::systems::RegisterSystem(
-      {.name="Physics System", .phase=ion::systems::UpdatePhase::kUpdate,
-       .condition=ion::systems::UpdateCondition::kWhenPlaying, .function=ion::physics::Update,});
+  ion::systems::RegisterSystem({
+      .name = "Script System",
+      .phase = ion::systems::UpdatePhase::kUpdate,
+      .condition = ion::systems::UpdateCondition::kWhenPlaying,
+      .function = ion::script::Update,
+  });
+  ion::systems::RegisterSystem({
+      .name = "Physics System",
+      .phase = ion::systems::UpdatePhase::kUpdate,
+      .condition = ion::systems::UpdateCondition::kWhenPlaying,
+      .function = ion::physics::Update,
+  });
 
   IMGUI_CHECKVERSION();
   ImGui::SetCurrentContext(ImGui::CreateContext());
