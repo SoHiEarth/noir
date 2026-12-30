@@ -1,3 +1,7 @@
 [submodule "external/ion"]
 	path = external/ion
 	url = https://github.com/sohiearth/ion
+[submodule "ion"]
+	path = ion
+	url = https://github.com/sohiearth/ion
+	branch = noir
