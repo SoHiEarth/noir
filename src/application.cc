@@ -1,8 +1,9 @@
 #include "noir/application.h"
 
 #include <glad/glad.h>
-
 #include <ion/api.h>
+
+#include <format>
 
 namespace {
 std::shared_ptr<World> world = nullptr;
@@ -31,7 +32,7 @@ void noir::Application::Init() {
 
 void noir::Application::Run() {
   auto pipeline_settings = PipelineSettings{
-    .render_to_output_buffer = true,
+      .render_to_output_buffer = true,
   };
   auto pipeline = BasePipeline{};
   auto defaults = Defaults{};

@@ -5,6 +5,7 @@
 // block
 #include <GLFW/glfw3.h>
 
+#include <string>
 #include <vector>
 
 namespace noir {
