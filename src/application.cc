@@ -18,7 +18,6 @@ void noir::Application::Init() {
   ion::log::Info(std::format("Noir v{}, on ion-base v{}, build {}",
                              BUILD_VERSION, ION_BUILD_VERSION,
                              ION_BUILD_TIMESTAMP));
-  world = World::Create("Default.world");
   ion::render::Init();
   ion::script::Init();
   ion::physics::Init();
@@ -53,6 +52,7 @@ void noir::Application::Init() {
       .condition = ion::systems::UpdateCondition::kAlways,
       .function = noir::ui::Render,
   });
+  world = World::Create("assets/Default.world");
 }
 
 void noir::Application::Run() {

@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<meta version="1.0" />
+<world>
+	<component type="Transform" entity_id="1">
+		<Transform pos_x="0" pos_y="0" rotation="0" scale_x="1" scale_y="1" />
+	</component>
+	<component type="Transform" entity_id="2">
+		<Transform pos_x="0" pos_y="0" rotation="0" scale_x="1" scale_y="1" />
+	</component>
+	<component type="Transform" entity_id="3">
+		<Transform pos_x="0" pos_y="0" rotation="0" scale_x="100" scale_y="10" />
+	</component>
+	<component type="Renderable" entity_id="3">
+		<Renderable color="assets/test_sprite/color.png" normal="assets/test_sprite/normal.png" shader="assets/texture_shader" gpu_data="assets/default_quad" />
+	</component>
+	<component type="Light" entity_id="2">
+		<Light color_r="1" color_g="1" color_b="1" light_type="1" intensity="2.68000007" radial_falloff="1.17999995" volumetric_intensity="0.170000002" />
+	</component>
+	<component type="Camera" entity_id="1">
+		<Camera />
+	</component>
+</world>
